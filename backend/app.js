@@ -6,10 +6,13 @@ const booksRoutes = require('./routes/books');
 const userRoutes = require('./routes/user');
 const path = require('path');
 const cors = require('cors');
-mongoose.connect('mongodb+srv://shinra88:Chokobo88@cluster0.r7gacpk.mongodb.net/?retryWrites=true&w=majority',
-  { useNewUrlParser: true,
-    useUnifiedTopology: true 
-  })
+require('./config');
+
+// Protection contre l'injection NoSQL ({ "$ne": null }...) sur tous les filtres
+mongoose.set('sanitizeFilter', true);
+mongoose.set('strictQuery', true);
+
+mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('Connexion à MongoDB réussie !'))
   .catch(() => console.log('Connexion à MongoDB échouée !'));
 
